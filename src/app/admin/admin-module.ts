@@ -12,6 +12,13 @@ import { ManageRecipe } from './manage-recipe/manage-recipe';
 import { Router, RouterLink } from '@angular/router';
 import { SearchPipe } from '../pipes/search-pipe';
 import { FormsModule } from '@angular/forms';
+import {MatDatepickerModule} from '@angular/material/datepicker';
+import {MatCardModule} from '@angular/material/card';
+import {provideNativeDateAdapter} from '@angular/material/core';
+import { provideHighcharts } from 'highcharts-angular';
+import { HighchartsChartComponent, ChartConstructorType } from 'highcharts-angular';
+
+
 
 @NgModule({
   declarations: [
@@ -28,7 +35,11 @@ import { FormsModule } from '@angular/forms';
     AdminRoutingModule,
     RouterLink,
     SearchPipe,
-    FormsModule
-  ]
+    FormsModule,
+    MatCardModule,
+    MatDatepickerModule,
+    HighchartsChartComponent
+  ],
+  providers:[provideNativeDateAdapter()]
 })
 export class AdminModule { }

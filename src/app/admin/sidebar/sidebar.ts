@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -8,5 +9,14 @@ import { Component } from '@angular/core';
   styleUrl: './sidebar.css',
 })
 export class Sidebar {
+
+  constructor(private router:Router){}
+
+  handleLogout(){
+    alert("Logging Out!")
+    sessionStorage.clear()
+    this.router.navigateByUrl('/signin')
+  }
+
 
 }

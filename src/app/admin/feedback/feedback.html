@@ -4,7 +4,8 @@
             <app-sidebar></app-sidebar>
         </div>
         <div class="col-sm-6 col-md-9 p-2">
-        <h2 class="display-4 mb-2">Users</h2>
+            <h2 class="display-4 mb-2">Users</h2>
+            @if(testimonyList.length>0){
             <table class="table table-bordered">
                 <thead>
                     <tr>
@@ -12,23 +13,39 @@
                         <th>Name</th>
                         <th>Email</th>
                         <th>Feedback</th>
-                        <th>Feedback</th>
+                        <th></th>
                     </tr>
                 </thead>
                 <tbody>
+                    @for(i of testimonyList;track i._id;let ind=$index){
                     <tr>
-                        <td>1</td>
-                        <td>Ajith</td>
-                        <td>ajith@gmail.com</td>
+                        <td>{{ind+1}}</td>
+                        <td>{{i.name}}</td>
+                        <td>{{i.email}}</td>
+                        <td>{{i.testimony}}</td>
                         <td>
-                            Lorem ipsum dolor sit amet consectetur adipisicing elit. Ea nisi, modi molestias quo similique, consequatur voluptatibus accusantium praesentium ab consectetur quia. Animi, veritatis consectetur! Odit neque nam unde quam accusantium?
-                        </td>
-                        <td>
-                            <button class="btn"><i class="fa-solid fa-trash fa-lg" style="color: rgb(235, 10, 10);"></i></button>
+                            @if(i.status=="approved"){
+                                <h5 class="text-success">Approved</h5>
+                            }
+                            @else {
+                            <button class="btn btn-success me-3" (click)="handleApprove(i._id)">
+                                Approve 
+                            </button>
+                            <button class="btn"><i class="fa-solid fa-trash fa-lg"
+                                    style="color: rgb(235, 10, 10);" (click)="handleDelete(i._id)"></i></button>
+                            }
+
                         </td>
                     </tr>
+                    }
+
                 </tbody>
             </table>
+            }
+            @else {
+            <h3 class="text-center text-danger">No Feedbacks Yet!!</h3>
+            }
+
         </div>
     </div>
 </div>

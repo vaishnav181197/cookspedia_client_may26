@@ -19,12 +19,16 @@
                     Users : <span>4</span>
                 </div>
             </div>
-            <div class="row container-fluid">
+            <div class="row container-fluid my-4">
                 <div class="col-md-6">
-                    Calender
+                    <mat-card class="demo-inline-calendar-card">
+                        <mat-calendar [(selected)]="selected" />
+                    </mat-card>
+
+
                 </div>
                 <div class="col-md-6">
-                    Graph
+                    <highcharts-chart [options]="chartOptions" class="chart" />
                 </div>
             </div>
         </div>

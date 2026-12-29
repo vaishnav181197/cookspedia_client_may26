@@ -1,0 +1,12 @@
+.demo-inline-calendar-card {
+  width: 100%;
+  background-color: rgb(210, 210, 210);
+  border: 1px solid white;
+  border-radius: 15px;
+  box-shadow: 3px 3px black;
+}
+
+.chart{
+    display: block;
+    width: 100%;
+}

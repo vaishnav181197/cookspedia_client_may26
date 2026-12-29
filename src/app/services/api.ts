@@ -6,7 +6,8 @@ import { inject } from '@angular/core';
   providedIn: 'root',
 })
 export class Api {
-  base_url: string = "http://localhost:3000"
+  
+  base_url: string = "https://cookspedia-server-may26.onrender.com"
   // http: any = inject(HttpClient)
   constructor(private http:HttpClient){
 
@@ -92,6 +93,27 @@ export class Api {
 
   deleteRecipeApi(id:any){
     return this.http.delete(`${this.base_url}/delete-recipe/${id}`,this.appendToken())
+  }
+
+  allDownloadsForAdminApi(){
+    return this.http.get(`${this.base_url}/all-downloads`,this.appendToken())
+  }
+
+  allUsersApi(){
+    return this.http.get(`${this.base_url}/all-users`,this.appendToken())
+  }
+
+
+  allTestimoniesApi(){
+    return this.http.get(`${this.base_url}/all-testimonies`,this.appendToken())
+  }
+
+  approveTestimonyApi(id:any){
+    return this.http.put(`${this.base_url}/update-status/${id}`,{},this.appendToken())
+  }
+
+  deleteTestimonyApi(id:any){
+    return this.http.delete(`${this.base_url}/delete-testimony/${id}`,this.appendToken())
   }
 
 }
